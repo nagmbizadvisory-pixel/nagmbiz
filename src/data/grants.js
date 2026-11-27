@@ -1,0 +1,121 @@
+export const GRANT_CATEGORIES = [
+  'All',
+  'Startup Seed Grants',
+  'Manufacturing & Services Subsidy',
+  'Food Processing Subsidy',
+  'Tech & Innovation Grants',
+  'MSME Innovation & IPR',
+  'Agri & Rural Infrastructure',
+  'State & Regional Schemes',
+];
+
+export const GRANTS_DATA = [
+  {
+    id: 'sisfs',
+    name: 'Startup India Seed Fund Scheme (SISFS)',
+    category: 'Startup Seed Grants',
+    supportType: 'Grant & Convertible Debt (via Empanelled Incubators)',
+    maxSupport: 'Up to ₹20 Lakhs (Grant for PoC/Validation) / Up to ₹50 Lakhs (Debt/Convertible Debentures)',
+    eligibility:
+      'DPIIT-recognized startups incorporated not more than 2 years ago at the time of application, developing a viable product or service with market fit and commercialization potential.',
+    officialSource: 'https://seedfund.startupindia.gov.in/',
+    sourceLabel: 'seedfund.startupindia.gov.in',
+    note: 'Applications are evaluated by selected incubators; disbursement depends on incubator committee approval and active funding availability.',
+  },
+  {
+    id: 'pmegp',
+    name: "Prime Minister's Employment Generation Programme (PMEGP)",
+    category: 'Manufacturing & Services Subsidy',
+    supportType: 'Credit-Linked Capital Subsidy (Margin Money Grant)',
+    maxSupport: '15% to 35% subsidy on eligible project cost (max project cost ₹50 Lakhs in Manufacturing / ₹20 Lakhs in Service sector)',
+    eligibility:
+      'Individuals aged 18+ setting up new micro-enterprises (VIII standard pass required for projects above ₹10 Lakhs in manufacturing or ₹5 Lakhs in service sector), SHGs, and societies.',
+    officialSource: 'https://www.kviconline.gov.in/pmegpeportal/',
+    sourceLabel: 'kviconline.gov.in',
+    note: 'Margin money subsidy is released only alongside bank sanction of the term loan component and lock-in verification.',
+  },
+  {
+    id: 'pmfme',
+    name: 'PM Formalisation of Micro Food Processing Enterprises (PMFME)',
+    category: 'Food Processing Subsidy',
+    supportType: 'Credit-Linked Capital Subsidy',
+    maxSupport: '35% of eligible project cost, capped at ₹10 Lakhs per unit',
+    eligibility:
+      'Existing and new micro food processing enterprises, Farmer Producer Organizations (FPOs), Self Help Groups (SHGs), and Producer Cooperatives.',
+    officialSource: 'https://pmfme.mofpi.gov.in/',
+    sourceLabel: 'pmfme.mofpi.gov.in',
+    note: 'Subsidy requires DPR appraisal, state nodal verification, and linked bank credit sanction.',
+  },
+  {
+    id: 'nidhi-prayas',
+    name: 'DST NIDHI-PRAYAS Prototype Grant',
+    category: 'Tech & Innovation Grants',
+    supportType: 'Prototype Development Grant (Non-Dilutive)',
+    maxSupport: 'Up to ₹10 Lakhs per selected innovator / startup',
+    eligibility:
+      'Indian citizens, innovators, or early-stage startups developing physical hardware or product prototypes, applying through DST-approved PRAYAS Centres.',
+    officialSource: 'https://nidhi.dst.gov.in/',
+    sourceLabel: 'nidhi.dst.gov.in',
+    note: 'Application windows open per host PRAYAS Centre cohort schedule.',
+  },
+  {
+    id: 'msme-innovative',
+    name: 'MSME Innovative Scheme (Incubation, Design & IPR)',
+    category: 'MSME Innovation & IPR',
+    supportType: 'Financial Assistance & Reimbursement Grant',
+    maxSupport: 'Up to ₹15 Lakhs (Incubation), up to ₹40 Lakhs (Design), and prescribed IPR reimbursement ceilings',
+    eligibility:
+      'Registered MSMEs with valid Udyam Registration and individual innovators applying through approved Host Institutes (HIs) or implementing agencies.',
+    officialSource: 'https://innovative.msme.gov.in/',
+    sourceLabel: 'innovative.msme.gov.in',
+    note: 'Subject to expert committee evaluation and active portal intake windows.',
+  },
+  {
+    id: 'samridh-meity',
+    name: 'SAMRIDH Scheme (MeitY Startup Hub)',
+    category: 'Tech & Innovation Grants',
+    supportType: 'Matching Investment & Accelerator Support',
+    maxSupport: 'Matching funding support up to ₹40 Lakhs via selected accelerators',
+    eligibility:
+      'Early-stage software and technology product startups ready for scale-up, selected through MeitY-empanelled accelerators.',
+    officialSource: 'https://msh.meity.gov.in/',
+    sourceLabel: 'msh.meity.gov.in',
+    note: 'Matching funding is structured alongside co-investment and accelerator cohort selection.',
+  },
+  {
+    id: 'tide-2',
+    name: 'MeitY TIDE 2.0 (EiR & Grant Support)',
+    category: 'Tech & Innovation Grants',
+    supportType: 'Entrepreneur-in-Residence (EiR) & Technology Grant',
+    maxSupport: 'Up to ₹4 Lakhs (EiR) / Up to ₹7 Lakhs (Prototype Grant) via TIDE 2.0 Centres',
+    eligibility:
+      'Tech entrepreneurs and early-stage startups working in emerging technologies (AI, IoT, Robotics, Blockchain, etc.) incubated at TIDE 2.0 Centres.',
+    officialSource: 'https://msh.meity.gov.in/',
+    sourceLabel: 'msh.meity.gov.in',
+    note: 'Managed directly through recognized TIDE 2.0 incubation centres.',
+  },
+  {
+    id: 'aif-subvention',
+    name: 'Agriculture Infrastructure Fund (AIF) — Interest Subvention',
+    category: 'Agri & Rural Infrastructure',
+    supportType: 'Interest Subvention & Credit Guarantee Coverage (Not a Cash Grant)',
+    maxSupport: '3% p.a. interest subvention on term loans up to ₹2 Crore for up to 7 years',
+    eligibility:
+      'Farmers, FPOs, PACS, agri-entrepreneurs, startups, and state agencies developing post-harvest infrastructure and community farming assets.',
+    officialSource: 'https://agriinfra.dac.gov.in/',
+    sourceLabel: 'agriinfra.dac.gov.in',
+    note: 'AIF provides interest subvention on sanctioned bank loans rather than an upfront capital grant.',
+  },
+  {
+    id: 'state-msme-startup',
+    name: 'State Startup & Industrial Policy Subsidies (e.g., Gujarat)',
+    category: 'State & Regional Schemes',
+    supportType: 'Policy-Linked Sustenance, Capital, Interest & Patent Assistance',
+    maxSupport: 'Varies by active state policy notification, sector, and enterprise category',
+    eligibility:
+      'Eligible startups and MSMEs registered and operating in the respective state, meeting nodal institute and policy effective-date criteria.',
+    officialSource: 'https://startup.gujarat.gov.in/',
+    sourceLabel: 'startup.gujarat.gov.in',
+    note: 'Policy ceilings, sunset clauses, and portal application dates must be verified against the latest state gazette.',
+  },
+];

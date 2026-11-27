@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #02024A;
+  --color-navy-900: #0A0E52;
+  --color-navy-800: #151B54;
+  --color-navy-700: #222B6B;
+  --color-gold-500: #C89A3A;
+  --color-gold-400: #D9B05B;
+  --color-gold-200: #E9D9B5;
+  --color-surface: #F8F9FC;
+
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F8F9FC;
+    color: #02024A;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle architectural grid background */
+.bg-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(233, 217, 181, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(233, 217, 181, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(2, 2, 74, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 2, 74, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #E9D9B5 0%, #C89A3A 48%, #F3E5C5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Premium glass card on dark navy */
+.glass-navy {
+  background: linear-gradient(145deg, rgba(21, 27, 84, 0.72), rgba(2, 2, 74, 0.56));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(233, 217, 181, 0.16);
+}
+
+/* Premium light glass */
+.glass-light {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(2, 2, 74, 0.08);
+}
+
+/* Animated shimmer gold hairline */
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gold-shimmer-line {
+  background: linear-gradient(90deg, transparent, #C89A3A, #E9D9B5, #C89A3A, transparent);
+  background-size: 200% 100%;
+  animation: goldShimmer 6s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gold-shimmer-line {
+    animation: none;
+  }
+}
