@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import PageHead from '../components/PageHead';
 import PageHero from '../components/PageHero';
+import BrandLogo from '../components/BrandLogo';
 import { AnimatedSection } from '../components/AnimatedSection';
 import {
   COMPANY_INFO,
@@ -94,6 +95,7 @@ export default function Contact() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C89A3A]">
                   Official Contact Details
                 </p>
+                <BrandLogo size="sm" theme="dark" className="mt-4" />
                 <h2 className="mt-2 font-display text-2xl font-bold">
                   {COMPANY_INFO.name}
                 </h2>

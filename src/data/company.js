@@ -23,7 +23,7 @@ export const COMPANY_INFO = {
   mapsEmbedUrl:
     'https://www.google.com/maps?q=Hilltown+Plaza,+Nikol,+Ahmedabad,+Gujarat+380049&output=embed',
   businessHoursPlaceholder: 'Monday – Saturday: 10:00 AM – 7:00 PM IST (By Appointment / Prior Confirmation)',
-  logoPath: '/nagmbiz-logo.png',
+  logoPath: '/assets/nagmbiz-logo.png',
 };
 
 export const POPUP_SERVICE_OPTIONS = [

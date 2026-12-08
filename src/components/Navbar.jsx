@@ -16,19 +16,9 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar({ onOpenConsultation }) {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
   const prefersReducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 28);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   // Close mobile menu when route changes
   useEffect(() => {
@@ -48,23 +38,17 @@ export default function Navbar({ onOpenConsultation }) {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? 'bg-[#02024A]/92 backdrop-blur-md border-b border-[#C89A3A]/25 shadow-[0_12px_36px_rgba(2,2,74,0.38)] py-3'
-            : 'bg-transparent py-5'
-        }`}
+        className="fixed inset-x-0 top-0 z-40 border-b border-[#151B54]/10 bg-white py-2.5 shadow-[0_2px_12px_rgba(21,27,84,0.06)] transition-all duration-300"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Left: NAGMBIZ Logo */}
           <Link
             to="/"
             aria-label="NAGMBIZ Advisory Home"
-            className="relative z-10 flex items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89A3A]"
+            className="relative z-10 flex items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]"
           >
-            <BrandLogo size="md" theme="dark" />
+            <BrandLogo size="md" theme="light" />
           </Link>
 
-          {/* Center: Desktop Nav */}
           <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((item) => (
               <NavLink
@@ -74,8 +58,8 @@ export default function Navbar({ onOpenConsultation }) {
                 className={({ isActive }) =>
                   `relative px-3.5 py-2 text-sm font-medium transition-colors duration-200 rounded-lg ${
                     isActive
-                      ? 'text-[#E9D9B5]'
-                      : 'text-slate-200/90 hover:text-white'
+                      ? 'text-[#151B54] font-semibold'
+                      : 'text-[#151B54] hover:text-[#D4A017]'
                   }`
                 }
               >
@@ -90,7 +74,7 @@ export default function Navbar({ onOpenConsultation }) {
                             ? { duration: 0 }
                             : { type: 'spring', stiffness: 380, damping: 32 }
                         }
-                        className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#C89A3A] via-[#E9D9B5] to-[#C89A3A]"
+                        className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-[#D4A017]"
                       />
                     )}
                   </>
@@ -99,14 +83,13 @@ export default function Navbar({ onOpenConsultation }) {
             ))}
           </nav>
 
-          {/* Right: Get Consultation + Mobile Hamburger */}
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => onOpenConsultation()}
-              className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#C89A3A] to-[#D9B05B] px-4 py-2.5 text-sm font-bold text-[#02024A] shadow-[0_6px_20px_rgba(200,154,58,0.28)] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_10px_28px_rgba(200,154,58,0.45)] cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-[#D4A017] px-4 py-2.5 text-sm font-bold text-[#151B54] shadow-[0_6px_20px_rgba(212,160,23,0.22)] transition-all duration-300 hover:scale-[1.03] hover:bg-[#C49312] hover:shadow-[0_10px_28px_rgba(212,160,23,0.32)] cursor-pointer"
             >
-              <span>Get Consultation</span>
+              <span>Contact Us</span>
               <ArrowUpRight className="h-4 w-4" />
             </button>
 
@@ -115,7 +98,7 @@ export default function Navbar({ onOpenConsultation }) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors hover:border-[#C89A3A]/60 hover:bg-white/15 cursor-pointer"
+              className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-xl border border-[#151B54]/15 bg-white text-[#151B54] transition-colors hover:border-[#D4A017] hover:text-[#D4A017] cursor-pointer"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -123,7 +106,6 @@ export default function Navbar({ onOpenConsultation }) {
         </div>
       </header>
 
-      {/* Animated Mobile Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -131,18 +113,18 @@ export default function Navbar({ onOpenConsultation }) {
             animate={{ opacity: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 lg:hidden bg-[#02024A]/96 backdrop-blur-xl flex flex-col justify-between p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-white p-6 lg:hidden"
           >
             <div>
-              <div className="flex items-center justify-between border-b border-white/10 pb-5">
+              <div className="flex items-center justify-between border-b border-[#151B54]/10 pb-5">
                 <Link to="/" onClick={() => setMobileOpen(false)}>
-                  <BrandLogo size="md" theme="dark" />
+                  <BrandLogo size="md" theme="light" />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   aria-label="Close navigation menu"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white hover:border-[#C89A3A]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#151B54]/15 bg-white text-[#151B54] hover:border-[#D4A017] hover:text-[#D4A017]"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -163,30 +145,29 @@ export default function Navbar({ onOpenConsultation }) {
                       className={({ isActive }) =>
                         `flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold transition-colors ${
                           isActive
-                            ? 'bg-[#151B54] text-[#E9D9B5] border border-[#C89A3A]/40'
-                            : 'text-slate-200 hover:bg-white/5 hover:text-white'
+                            ? 'border border-[#D4A017]/50 bg-[#151B54]/5 text-[#151B54]'
+                            : 'text-[#151B54] hover:bg-[#D4A017]/5 hover:text-[#D4A017]'
                         }`
                       }
                     >
                       <span>{item.label}</span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#C89A3A]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#D4A017]" />
                     </NavLink>
                   </motion.div>
                 ))}
 
-                {/* Extra quick page links inside mobile menu */}
-                <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-4">
+                <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[#151B54]/10 pt-4">
                   <Link
                     to="/digital-marketing"
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs font-medium text-slate-200 hover:border-[#C89A3A]/40"
+                    className="rounded-xl border border-[#151B54]/10 bg-white px-3 py-2.5 text-xs font-medium text-[#151B54] hover:border-[#D4A017]/60"
                   >
                     Branding & Marketing
                   </Link>
                   <Link
                     to="/visa-assistance"
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs font-medium text-slate-200 hover:border-[#C89A3A]/40"
+                    className="rounded-xl border border-[#151B54]/10 bg-white px-3 py-2.5 text-xs font-medium text-[#151B54] hover:border-[#D4A017]/60"
                   >
                     Visa Documentation
                   </Link>
@@ -194,23 +175,23 @@ export default function Navbar({ onOpenConsultation }) {
               </nav>
             </div>
 
-            <div className="mt-8 space-y-3 border-t border-white/10 pt-5">
+            <div className="mt-8 space-y-3 border-t border-[#151B54]/10 pt-5">
               <button
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
                   onOpenConsultation();
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#C89A3A] to-[#D9B05B] px-5 py-3.5 text-sm font-bold text-[#02024A]"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#D4A017] px-5 py-3.5 text-sm font-bold text-[#151B54]"
               >
-                <span>Get Consultation</span>
+                <span>Contact Us</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
               <a
                 href={`tel:${COMPANY_INFO.phoneDisplay.replace(/\s+/g, '')}`}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-slate-200"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#151B54]/15 bg-white px-5 py-3 text-sm font-medium text-[#151B54]"
               >
-                <Phone className="h-4 w-4 text-[#C89A3A]" />
+                <Phone className="h-4 w-4 text-[#D4A017]" />
                 <span>{COMPANY_INFO.phoneDisplay}</span>
               </a>
             </div>

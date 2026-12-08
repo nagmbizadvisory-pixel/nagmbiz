@@ -1,11 +1,6 @@
 import { useState } from 'react';
 import { COMPANY_INFO } from '../data/company';
 
-/**
- * Renders the official NAGMBIZ Advisory logo from public/nagmbiz-logo.png
- * while preserving original aspect ratio and providing a clean typographic
- * fallback if the logo file has not yet been placed in /public.
- */
 export default function BrandLogo({
   size = 'md',
   theme = 'dark',
@@ -16,14 +11,16 @@ export default function BrandLogo({
 
   const heightClasses = {
     sm: 'h-9',
-    md: 'h-11',
-    lg: 'h-14',
-    xl: 'h-20 sm:h-24',
+    md: 'h-12 sm:h-14',
+    lg: 'h-16',
+    xl: 'h-24 sm:h-28',
   };
 
   if (!imgError) {
     return (
-      <div className={`inline-flex items-center gap-3 select-none ${className}`}>
+      <div
+        className={`inline-flex items-center gap-3 select-none overflow-hidden rounded-lg bg-white p-1.5 shadow-sm ${className}`}
+      >
         <img
           src={COMPANY_INFO.logoPath}
           alt="NAGMBIZ Advisory Logo"
